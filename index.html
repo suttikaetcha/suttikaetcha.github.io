@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Line Liff Sale Auth</title>
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/versions/2.22.3/sdk.js"></script>
+</head>
+<body>
+    
+
+</body>
+<script>
+    window.onload = function() {
+        // Using a callback
+        liff.init({ liffId: "2009045993-QsSSFaKw" }, successCallback, errorCallback);
+
+        function successCallback() {
+            if (liff.isLoggedIn()) {
+            // The user can use an API that requires an access token, such as liff.getProfile().
+                liff.getProfile()
+                .then((profile) => {
+                    console.log("profile", profile);
+                    const name = profile.displayName;
+                })
+                .catch((err) => {
+                    console.log("error", err);
+                });
+            }
+        }
+
+        function errorCallback(error) {
+            alert("LIFF initialization failed: " + error.message);
+        }
+    };
+</script>
+</html>
